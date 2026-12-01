@@ -6,23 +6,140 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --rw-bg: #f8fafc;
     --rw-surface: #ffffff;
     --rw-border: #e2e8f0;
+    --rw-text: #0f172a;
+    --rw-muted: #64748b;
+    --rw-teal: #0f9f92;
+    --rw-gold: #b7791f;
   }
 
   .dark {
-    --rw-bg: #0b1220;
-    --rw-surface: #14233d;
-    --rw-border: rgba(148, 163, 184, 0.16);
+    color-scheme: dark;
+    --rw-bg: #061a1e;
+    --rw-surface: #0b2528;
+    --rw-border: rgba(255, 255, 255, 0.12);
+    --rw-text: #d1e6ec;
+    --rw-muted: #9fb3b2;
+    --rw-teal: #2dd4bf;
+    --rw-gold: #e8c27a;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--rw-text);
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'ss01' on;
+  }
+
+  .dark body {
+    background-color: var(--rw-bg);
+    background-image:
+      radial-gradient(ellipse at 18% 0%, rgba(45, 212, 191, 0.1), transparent 34rem),
+      radial-gradient(ellipse at 92% 18%, rgba(232, 194, 122, 0.06), transparent 30rem),
+      linear-gradient(145deg, #061a1e 0%, #0b2528 54%, #061a1e 100%);
+    background-attachment: fixed;
   }
 }
 
-/* Custom subtle scrollbars */
+@layer components {
+  .rw-glass {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(10, 32, 36, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 16px 40px rgba(0, 17, 21, 0.28);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .rw-glass-strong {
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    background: rgba(6, 26, 30, 0.88);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 20px 50px rgba(0, 17, 21, 0.5);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
+/* Preserve the existing light theme while translating legacy dark utility surfaces. */
+.dark [class*='dark:bg-[#14233D]'] {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(10, 32, 36, 0.76);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 48%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 32px rgba(0, 17, 21, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark [class*='dark:bg-[#0B1220]'] {
+  background-color: rgba(0, 17, 21, 0.58);
+}
+
+.dark [class*='dark:border-slate-'] {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.dark [class*='text-[#3B82F6]'],
+.dark [class*='dark:text-[#22D3EE]'],
+.dark [class*='text-[#22D3EE]'] {
+  color: #2dd4bf;
+}
+
+.dark [class*='bg-[#3B82F6]'] {
+  border-color: rgba(45, 212, 191, 0.42);
+  background: linear-gradient(135deg, #2dd4bf, #0d9488);
+  color: #061a1e;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.14);
+}
+
+.dark [class*='hover:bg-blue-500']:hover {
+  background: linear-gradient(135deg, #5eead4, #14b8a6);
+  color: #061a1e;
+}
+
+.dark [aria-current='page'] {
+  border-color: rgba(45, 212, 191, 0.28);
+  background: rgba(45, 212, 191, 0.12);
+  color: #5eead4;
+  box-shadow: inset 0 0 18px rgba(45, 212, 191, 0.06);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #8ca3a2;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: rgba(45, 212, 191, 0.7);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+}
+
+.font-mono,
+.font-mono * {
+  font-variant-numeric: tabular-nums;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -33,11 +150,33 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(125, 165, 161, 0.35);
 }
 
 .leaflet-container {
-  font-family: 'Inter', system-ui, sans-serif;
   z-index: 1;
+  background: #092327;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+.dark .leaflet-tile {
+  filter: brightness(0.7) saturate(0.78) hue-rotate(135deg);
+}
+
+.dark .leaflet-control-zoom a,
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(6, 26, 30, 0.94);
+  color: #d1e6ec;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(6, 26, 30, 0.78);
+  color: #9fb3b2;
 }

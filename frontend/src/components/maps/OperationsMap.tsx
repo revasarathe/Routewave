@@ -6,14 +6,14 @@ import L from 'leaflet';
 const createPinIcon = (color: string) =>
   L.divIcon({
     className: 'custom-rw-pin',
-    html: `<div style="width:16px;height:16px;border-radius:9999px;background:${color};border:2.5px solid #F8FAFC;box-shadow:0 2px 6px rgba(0,0,0,0.45);"></div>`,
+    html: `<div style="width:16px;height:16px;border-radius:9999px;background:${color};border:2.5px solid #D1E6EC;box-shadow:0 0 14px ${color}88,0 2px 6px rgba(0,0,0,0.45);"></div>`,
     iconSize: [16, 16],
     iconAnchor: [8, 8],
   });
 
-const depotIcon = createPinIcon('#3B82F6');
-const siteIcon = createPinIcon('#22D3EE');
-const alertIcon = createPinIcon('#F59E0B');
+const depotIcon = createPinIcon('#2DD4BF');
+const siteIcon = createPinIcon('#38BDF8');
+const alertIcon = createPinIcon('#E8C27A');
 
 export interface MapMarkerItem {
   id: string | number;
@@ -69,7 +69,7 @@ export const OperationsMap: React.FC<OperationsMapProps> = ({
     routeGeoJson?.coordinates?.map(([lon, lat]) => [lat, lon]) || [];
 
   return (
-    <div className={`w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700/60 ${heightClass}`}>
+    <div className={`w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 ${heightClass}`}>
       <MapContainer center={center} zoom={zoom} className="h-full w-full" scrollWheelZoom={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -77,7 +77,7 @@ export const OperationsMap: React.FC<OperationsMapProps> = ({
         />
         <FitBoundsHelper markers={markers} routeCoords={routeLatLngs} />
         {routeLatLngs.length > 1 && (
-          <Polyline positions={routeLatLngs} pathOptions={{ color: '#22D3EE', weight: 4, opacity: 0.9 }} />
+          <Polyline positions={routeLatLngs} pathOptions={{ color: '#2DD4BF', weight: 4, opacity: 0.95 }} />
         )}
         {markers.map((m) => (
           <Marker

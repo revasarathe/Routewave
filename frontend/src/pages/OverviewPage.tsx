@@ -21,7 +21,7 @@ import type { DashboardStats, WeatherResponse } from '../types';
 import { DataFreshnessBadge, DemoBadge, StatusBadge, ToolStatusBadge } from '../components/common/Badges';
 import { OperationsMap, type MapMarkerItem } from '../components/maps/OperationsMap';
 
-const BAR_COLORS = ['#3B82F6', '#22D3EE', '#22C55E', '#F59E0B', '#A855F7', '#EF4444'];
+const BAR_COLORS = ['#2DD4BF', '#E8C27A', '#38BDF8', '#F59E0B', '#34D399', '#FB7185'];
 
 export const OverviewPage: React.FC = () => {
   const navigate = useNavigate();
@@ -66,15 +66,15 @@ export const OverviewPage: React.FC = () => {
       label: 'Total Assignments',
       value: metrics?.total_assignments ?? 0,
       icon: CalendarCheck2,
-      accent: 'text-[#3B82F6]',
-      bg: 'bg-[#3B82F6]/10',
+      accent: 'text-[#2DD4BF]',
+      bg: 'bg-[#2DD4BF]/10',
     },
     {
       label: 'Active Assignments',
       value: metrics?.active_assignments ?? 0,
       icon: Activity,
-      accent: 'text-[#22D3EE]',
-      bg: 'bg-[#22D3EE]/10',
+      accent: 'text-[#2DD4BF]',
+      bg: 'bg-[#2DD4BF]/10',
     },
     {
       label: 'Available Technicians',
@@ -325,17 +325,98 @@ export const OverviewPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Interactive Operations Map + Recent Assignments & Tool Activity */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#14233D]/60 xl:col-span-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold">Operational Sites & Depot Map</h3>
-            <span className="text-[11px] text-slate-400">Blue: Depot • Cyan: Site • Amber: Pending</span>
-          </div>
-          <OperationsMap markers={mapMarkers} heightClass="h-80" />
+      {/* Full-bleed spatial operations map with floating command panels */}
+      <section className="relative isolate min-h-[30rem] overflow-hidden rounded-2xl border border-white/10 shadow-2xl sm:min-h-[34rem]">
+        <div className="absolute inset-0 z-0">
+          <OperationsMap markers={mapMarkers} heightClass="h-full" />
         </div>
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#03161A]/95 via-[#03161A]/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#03161A]/70 via-transparent to-[#03161A]/30" />
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#14233D]/60 xl:col-span-4">
+        <div className="relative z-10 flex min-h-[30rem] flex-col justify-between gap-6 p-4 sm:min-h-[34rem] sm:p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div className="rw-glass max-w-sm rounded-2xl p-4 sm:p-5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-300" />
+                </span>
+                Live operations console
+              </div>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                Your field, in focus.
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                Dispatch intelligence and verified site activity around your depot.
+              </p>
+              <div className="mt-4 grid grid-cols-3 divide-x divide-white/10 rounded-xl border border-white/10 bg-[#03161A]/55 py-3 text-center">
+                <div className="px-2">
+                  <p className="font-mono text-xl font-semibold text-[#E8C27A]">
+                    {metrics?.active_assignments ?? 0}
+                  </p>
+                  <p className="mt-1 text-[10px] text-slate-400">Active</p>
+                </div>
+                <div className="px-2">
+                  <p className="font-mono text-xl font-semibold text-[#2DD4BF]">
+                    {metrics?.available_technicians ?? 0}
+                  </p>
+                  <p className="mt-1 text-[10px] text-slate-400">Crew ready</p>
+                </div>
+                <div className="px-2">
+                  <p className="font-mono text-xl font-semibold text-sky-300">
+                    {metrics?.pending_approvals ?? 0}
+                  </p>
+                  <p className="mt-1 text-[10px] text-slate-400">For review</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/dispatch')}
+                className="mt-4 inline-flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#0D9488] px-4 py-3 text-sm font-semibold text-[#061A1E] shadow-[0_0_22px_rgba(45,212,191,0.2)] transition hover:brightness-110"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Bot className="h-4 w-4" />
+                  Launch AI Dispatch
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="rw-glass hidden items-center gap-3 rounded-full px-4 py-2.5 font-mono text-[11px] text-slate-200 md:flex">
+              <MapIcon className="h-4 w-4 text-[#E8C27A]" />
+              <span>
+                {settings?.depot_lat?.toFixed(4) ?? '22.7196'}° N · {settings?.depot_lon?.toFixed(4) ?? '75.8577'}° E
+              </span>
+              <span className="h-4 w-px bg-white/15" />
+              <span className="inline-flex items-center gap-1.5 text-teal-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+                {loading ? 'SYNCING' : 'MAP LIVE'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="rw-glass rounded-xl px-3.5 py-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">Primary depot</p>
+              <p className="mt-1 flex items-center gap-2 text-sm font-medium text-white">
+                <span className="h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_10px_rgba(45,212,191,0.7)]" />
+                {settings?.depot_name || 'Indore Central Depot'}
+              </p>
+            </div>
+            <div className="rw-glass rounded-xl px-3.5 py-2.5 font-mono text-[10px] text-slate-300">
+              <span className="text-[#2DD4BF]">TEAL</span> DEPOT / CREW
+              <span className="mx-2 text-white/20">·</span>
+              <span className="text-sky-300">SKY</span> SITE
+              <span className="mx-2 text-white/20">·</span>
+              <span className="text-[#E8C27A]">GOLD</span> PENDING
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Assignments & Tool Activity */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#14233D]/60 xl:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-semibold">Recent Assignments</h3>
             <button
@@ -370,7 +451,7 @@ export const OverviewPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#14233D]/60 xl:col-span-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#14233D]/60 xl:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-semibold">Recent Agent & Tool Activity</h3>
             <button

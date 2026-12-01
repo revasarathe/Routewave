@@ -5,6 +5,7 @@ import { DecisionBadge, ConfidenceBadge, StatusBadge, ToolStatusBadge } from '..
 import { SettingsPage } from '../pages/SettingsPage';
 import { AppProvider } from '../hooks/useAppContext';
 import { MemoryRouter } from 'react-router-dom';
+import { AppShell } from '../components/layout/AppShell';
 
 describe('RouteWave Branding & Badges', () => {
   it('renders original RouteWave horizontal and icon SVG logos', () => {
@@ -28,6 +29,36 @@ describe('RouteWave Branding & Badges', () => {
     expect(screen.getByText('Confidence: HIGH')).toBeInTheDocument();
     expect(screen.getByText('Pending Approval')).toBeInTheDocument();
     expect(screen.getByText('Success')).toBeInTheDocument();
+  });
+
+  it('keeps global operations navigation and demo context visible', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('/api/settings')) {
+        return new Response(JSON.stringify({ theme: 'dark' }), { status: 200 });
+      }
+      if (url.includes('/api/dashboard/stats')) {
+        return new Response(JSON.stringify({ metrics: { unread_notifications: 2 } }), { status: 200 });
+      }
+      return new Response('{}', { status: 200 });
+    });
+
+    render(
+      <MemoryRouter>
+        <AppProvider>
+          <AppShell>
+            <div>Operations content</div>
+          </AppShell>
+        </AppProvider>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => expect(screen.getByText('Connected')).toBeInTheDocument());
+    expect(screen.getByRole('link', { name: 'Overview' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'AI Dispatch' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tool Call Inspector' })).toBeInTheDocument();
+    expect(screen.getByText('DEMO DATA')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
   });
 });
 

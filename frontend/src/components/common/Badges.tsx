@@ -6,7 +6,7 @@ export const StatusBadge: React.FC<{ status: AssignmentStatus | string }> = ({ s
   const styles: Record<string, string> = {
     Draft: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
     'Pending Approval': 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-    Confirmed: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+    Confirmed: 'bg-teal-500/15 text-teal-300 border-teal-400/30',
     'In Progress': 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
     Completed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
     Rescheduled: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
@@ -60,7 +60,7 @@ export const ConfidenceBadge: React.FC<{ confidence: ConfidenceLevel | string }>
 export const ToolStatusBadge: React.FC<{ status: ToolStatus | string }> = ({ status }) => {
   const map: Record<string, { cls: string; icon: React.ReactNode }> = {
     Running: {
-      cls: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+      cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
       icon: <Clock className="h-3 w-3 animate-spin" />,
     },
     Success: {
@@ -86,7 +86,7 @@ export const ToolStatusBadge: React.FC<{ status: ToolStatus | string }> = ({ sta
 };
 
 export const DemoBadge: React.FC<{ label?: string }> = ({ label = 'DEMO DATA' }) => (
-  <span className="inline-flex items-center gap-1 rounded border border-cyan-500/35 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-400">
+  <span className="inline-flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-teal-300">
     <Database className="h-2.5 w-2.5" />
     {label}
   </span>
@@ -98,7 +98,7 @@ export const DataFreshnessBadge: React.FC<{
   cacheAgeSeconds?: number;
   timestamp?: string;
 }> = ({ source, cached, cacheAgeSeconds = 0, timestamp }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/60 bg-slate-800/40 px-2 py-0.5 text-[11px] text-slate-400">
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-slate-400">
     <Info className="h-3 w-3 text-cyan-400" />
     <span>{source}</span>
     <span>•</span>
@@ -134,7 +134,7 @@ export const ConfirmDialog: React.FC<{
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700/70 dark:bg-[#14233D]">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-amber-200/20 dark:bg-[#0B2528] dark:shadow-[0_0_32px_rgba(232,194,122,0.12)]">
         <div className="flex items-start gap-3">
           <div
             className={`rounded-lg p-2 ${

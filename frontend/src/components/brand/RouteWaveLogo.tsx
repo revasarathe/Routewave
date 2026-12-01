@@ -23,8 +23,8 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
       >
         <defs>
           <linearGradient id="rwIconGradReact" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="65%" stopColor="#22D3EE" />
+            <stop offset="0%" stopColor="#2DD4BF" />
+            <stop offset="65%" stopColor="#38BDF8" />
             <stop offset="100%" stopColor="#38BDF8" />
           </linearGradient>
         </defs>
@@ -34,13 +34,13 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
           width="60"
           height="60"
           rx="15"
-          fill="#0B1220"
-          stroke={theme === 'dark' ? '#1E3A5F' : '#14233D'}
+          fill="#061A1E"
+          stroke={theme === 'dark' ? '#2DD4BF' : '#0F766E'}
           strokeWidth="2"
         />
         <path
           d="M12 46C18.5 40.5 25 51.5 31.5 46C38 40.5 44.5 49 52 44.5"
-          stroke="#22D3EE"
+          stroke="#2DD4BF"
           strokeOpacity="0.7"
           strokeWidth="2.5"
           strokeLinecap="round"
@@ -52,12 +52,12 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="43.2" cy="17.8" r="2.6" fill="#22D3EE" />
-        <circle cx="14" cy="40" r="3.2" fill="#3B82F6" stroke="#F8FAFC" strokeWidth="1.2" />
-        <path d="M18.5 20.5C21 18 24.5 18 27 20.5" stroke="#22D3EE" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="43.2" cy="17.8" r="2.6" fill="#E8C27A" />
+        <circle cx="14" cy="40" r="3.2" fill="#2DD4BF" stroke="#D1E6EC" strokeWidth="1.2" />
+        <path d="M18.5 20.5C21 18 24.5 18 27 20.5" stroke="#2DD4BF" strokeWidth="1.8" strokeLinecap="round" />
         <path
           d="M20.8 23.2C22.2 21.8 23.5 21.8 24.8 23.2"
-          stroke="#22D3EE"
+          stroke="#2DD4BF"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeOpacity="0.65"
@@ -79,8 +79,8 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
     >
       <defs>
         <linearGradient id="rwRouteGradReact" x1="6" y1="44" x2="48" y2="10" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#3B82F6" />
-          <stop offset="65%" stopColor="#22D3EE" />
+          <stop offset="0%" stopColor="#2DD4BF" />
+          <stop offset="65%" stopColor="#38BDF8" />
           <stop offset="100%" stopColor="#38BDF8" />
         </linearGradient>
       </defs>
@@ -90,14 +90,14 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
         width="48"
         height="48"
         rx="12"
-        fill={isDark ? '#14233D' : '#0B1220'}
-        stroke="#22D3EE"
+        fill={isDark ? '#0B2528' : '#0B1220'}
+        stroke="#2DD4BF"
         strokeOpacity="0.28"
         strokeWidth="1.4"
       />
       <path
         d="M10 38C15.5 33.2 21 42.5 26.5 38C32 33.2 37.2 40.5 42.5 36.5"
-        stroke="#22D3EE"
+        stroke="#2DD4BF"
         strokeOpacity="0.72"
         strokeWidth="2.1"
         strokeLinecap="round"
@@ -109,26 +109,26 @@ export const RouteWaveLogo: React.FC<LogoProps> = ({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="35.5" cy="15" r="2.1" fill="#22D3EE" />
-      <circle cx="11.5" cy="33" r="2.6" fill="#3B82F6" stroke="#F8FAFC" strokeWidth="1.1" />
-      <path d="M15.5 17.5C17.5 15.5 20.5 15.5 22.5 17.5" stroke="#22D3EE" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="35.5" cy="15" r="2.1" fill="#E8C27A" />
+      <circle cx="11.5" cy="33" r="2.6" fill="#2DD4BF" stroke="#D1E6EC" strokeWidth="1.1" />
+      <path d="M15.5 17.5C17.5 15.5 20.5 15.5 22.5 17.5" stroke="#2DD4BF" strokeWidth="1.5" strokeLinecap="round" />
 
       <text
         x="62"
         y="30"
-        fontFamily="Inter, system-ui, sans-serif"
+        fontFamily="Plus Jakarta Sans, Inter, system-ui, sans-serif"
         fontSize="21"
         fontWeight="700"
         letterSpacing="-0.5"
         fill={isDark ? '#F8FAFC' : '#0B1220'}
       >
         Route
-        <tspan fill={isDark ? '#22D3EE' : '#2563EB'}>Wave</tspan>
+        <tspan fill={isDark ? '#2DD4BF' : '#0F766E'}>Wave</tspan>
       </text>
       <text
         x="63"
         y="43"
-        fontFamily="Inter, system-ui, sans-serif"
+        fontFamily="Plus Jakarta Sans, Inter, system-ui, sans-serif"
         fontSize="8.5"
         fontWeight="600"
         letterSpacing="0.8"
