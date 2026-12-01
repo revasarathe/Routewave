@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+backend/.venv/
+venv/
+
+# Local databases and SQLite journal files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+*.tsbuildinfo
+*.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
